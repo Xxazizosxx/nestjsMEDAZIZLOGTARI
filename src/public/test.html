@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Alerte Salaire</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>En attente d'alertes...</h1>
+    <p>Ouvre Postman et ajoute un employé avec un salaire > 4000.</p>
+
+    <script>
+        // 1. Connexion au serveur NestJS (vérifie le port 3000)
+        const socket = io('http://localhost:3000');
+
+        socket.on('connect', () => {
+            console.log('Connecté au serveur NestJS !');
+        });
+
+        // 2. Écouter l'événement 'salaryAlert' envoyé par ton Gateway
+        socket.on('salaryAlert', (data) => {
+            // 3. Afficher la POPUP
+            Swal.fire({
+                title: 'ALERTE SALAIRE !',
+                text: data.message,
+                icon: 'warning',
+                confirmButtonText: 'Compris',
+                confirmButtonColor: '#d33'
+            });
+        });
+    </script>
+</body>
+</html>

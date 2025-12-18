@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Alerte Salaire</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>En attente d'alertes...</h1>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+  const socket = io('http://localhost:3000'); 
+
+  socket.on('connect', () => {
+    console.log('Connected to server');
+  });
+
+  socket.on('notification', (data) => {
+    console.log('NEW NOTIFICATION:', data);
+    alert('Real-time Alert: ' + data);
+  });
+</script>
+</body>
+</html>
